@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-size: 18px;
+    color: #33466B;
+    background-color: #CFE8F7;
+  }
+}
+
+@keyframes foil-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@layer utilities {
+  .foil-bg {
+    background: linear-gradient(135deg, #E9C46A 0%, #FFE9A8 50%, #D9A441 100%);
+  }
+
+  .foil-text {
+    background: linear-gradient(135deg, #E9C46A 0%, #FFE9A8 50%, #D9A441 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .foil-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .foil-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .foil-sweep-active::after {
+    animation: foil-sweep 1.2s ease-out 1 forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foil-sweep-active::after {
+    animation: none;
+    opacity: 0;
+  }
+}
