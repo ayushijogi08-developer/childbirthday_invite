@@ -55,7 +55,7 @@ export function Section({
       />
 
       <div
-        className={`relative z-10 flex flex-1 w-full flex-col bg-white/30 px-5 py-6 ${contentClassName}`.trim()}
+        className={`relative z-10 flex flex-1 w-full flex-col bg-white/10 px-5 py-6 ${contentClassName}`.trim()}
       >
         {children}
       </div>

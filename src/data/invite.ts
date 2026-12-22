@@ -71,6 +71,7 @@ export interface Invite {
   parents: LocalizedText;
   grandparents: LocalizedText;
   familyTitle: LocalizedText;
+  familyFrom: LocalizedText;
   familyMessage: LocalizedText;
   familyMessageLines: readonly LocalizedText[];
   events: readonly ScheduleEvent[];
@@ -92,6 +93,8 @@ export interface Invite {
     backToTop: LocalizedText;
   };
   milestones: readonly MilestoneEntry[];
+  coverEyebrow: LocalizedText;
+  coverTitle: LocalizedText;
   coverTagline: LocalizedText;
   tapToLiftOff: LocalizedText;
   preloaderText: LocalizedText;
@@ -210,6 +213,10 @@ export const INVITE: Invite = {
   familyTitle: {
     en: 'With love',
     mr: 'सप्रेम निमंत्रण', // TODO: review
+  },
+  familyFrom: {
+    en: 'With love from',
+    mr: 'सप्रेम', // TODO: review
   },
   familyMessage: {
     en: 'Our little star is turning one, and we would love for you to be part of this special day.',
@@ -400,6 +407,14 @@ export const INVITE: Invite = {
       photo: '/milestones/month-12.jpg',
     },
   ],
+  coverEyebrow: {
+    en: "You're invited to",
+    mr: 'आपणास सस्नेह निमंत्रण', // TODO: review
+  },
+  coverTitle: {
+    en: "Aarav's 1st Birthday",
+    mr: 'आरवचा पहिला वाढदिवस', // TODO: review
+  },
   coverTagline: {
     en: 'is turning ONE!',
     mr: 'पहिला वाढदिवस साजरा करत आहे!', // TODO: review

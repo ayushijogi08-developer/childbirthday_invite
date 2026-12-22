@@ -4,17 +4,14 @@ import { INVITE } from '../data/invite';
 import { useLang } from '../context/LangContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { Section } from './Section';
-import { FoilSweep } from './FoilSweep';
-import bgHero from '../assets/bg-bunting-clouds.jpg';
-import balloonOne from '../assets/balloon-number-1.png';
-import photoRing from '../assets/wreath-clouds-stars.png';
+import { HeroPortrait } from './HeroPortrait';
+import bgHero from '../assets/bg-hero-luxe.webp';
 import bearBasket from '../assets/bear-hot-air-balloon.png';
 import balloonMint from '../assets/balloon-mint.png';
 import balloonBlue from '../assets/balloon-blue.png';
 import cloud1 from '../assets/cloud-1.png';
 import cloud3 from '../assets/cloud-3.png';
 import foilStar from '../assets/ornaments/foil-star.png';
-import sparkleYellow from '../assets/sparkle-yellow.png';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -117,7 +114,7 @@ export function Hero() {
       {/* Main stacked layout */}
       <div className="relative z-10 my-auto flex flex-col items-center text-center gap-2 py-1">
         {/* 1. Lead line */}
-        <motion.p
+        <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -126,132 +123,17 @@ export function Hero() {
               ? { duration: 0 }
               : { duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.33 }
           }
-          className="font-script text-[length:clamp(18px,3svh,24px)] font-semibold leading-snug text-honey"
+          className="flex items-center justify-center gap-3"
         >
-          {t(INVITE.heroLead)}
-        </motion.p>
+          <span aria-hidden="true" className="h-px w-8 bg-[#C9A24B]/70" />
+          <p className="font-sans text-[12px] font-bold uppercase tracking-[0.34em] text-honey">
+            {t(INVITE.heroLead)}
+          </p>
+          <span aria-hidden="true" className="h-px w-8 bg-[#C9A24B]/70" />
+        </motion.div>
 
-        {/* 2. Balloon "1" + 3. Circular baby photo inside cutout with cloud-ring + thin gold ring */}
-        <div className="relative flex h-[34svh] max-h-[293px] min-h-[180px] w-full items-center justify-center">
-          {/* 3 twinkling sparkle accents around the "1" */}
-          <motion.img
-            src={sparkleYellow}
-            alt=""
-            aria-hidden="true"
-            width={20}
-            height={20}
-            animate={prefersReducedMotion ? { opacity: 0.9 } : { opacity: [0.35, 1] }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 2.2, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }
-            }
-            className="pointer-events-none absolute top-4 left-[18%] h-5 w-5 select-none"
-          />
-          <motion.img
-            src={sparkleYellow}
-            alt=""
-            aria-hidden="true"
-            width={28}
-            height={28}
-            animate={prefersReducedMotion ? { opacity: 0.9 } : { opacity: [1, 0.35] }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 2.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse', delay: 0.4 }
-            }
-            className="pointer-events-none absolute top-8 right-[16%] h-7 w-7 select-none"
-          />
-          <motion.img
-            src={sparkleYellow}
-            alt=""
-            aria-hidden="true"
-            width={24}
-            height={24}
-            animate={prefersReducedMotion ? { opacity: 0.9 } : { opacity: [0.4, 1] }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 3, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse', delay: 0.8 }
-            }
-            className="pointer-events-none absolute bottom-6 left-[20%] h-6 w-6 select-none"
-          />
-
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.48 }
-            }
-            className="flex flex-col items-center justify-center"
-          >
-            <FoilSweep className="relative rounded-3xl">
-              <motion.img
-                src={balloonOne}
-                alt=""
-                aria-hidden="true"
-                width={220}
-                height={293}
-                animate={prefersReducedMotion ? { y: 0 } : { y: [-4, 4] }}
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 5,
-                        ease: 'easeInOut',
-                        repeat: Infinity,
-                        repeatType: 'reverse',
-                      }
-                }
-                className="h-[34svh] max-h-[293px] min-h-[180px] w-auto select-none"
-              />
-            </FoilSweep>
-          </motion.div>
-
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : {
-                    type: 'spring',
-                    stiffness: 140,
-                    damping: 15,
-                    delay: 0.63,
-                  }
-            }
-            className="absolute inset-0 flex items-center justify-center"
-          >
-            {/* Soft cloud-ring behind the photo */}
-            <img
-              src={photoRing}
-              alt=""
-              aria-hidden="true"
-              width={196}
-              height={196}
-              className="pointer-events-none absolute h-[min(196px,26svh)] w-[min(196px,26svh)] select-none opacity-90"
-            />
-            {/* Thin gold ring around the circular baby photo */}
-            <div className="relative rounded-full foil-bg p-[3px] shadow-md">
-              <img
-                src={INVITE.heroPhoto}
-                alt={t(INVITE.childName)}
-                width={148}
-                height={148}
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.closest('.foil-bg')?.setAttribute('hidden', '');
-                }}
-                className="h-[min(148px,19svh)] w-[min(148px,19svh)] rounded-full border-[4px] border-cloud object-cover"
-              />
-            </div>
-          </motion.div>
-        </div>
+        {/* 2. Arched gilded portrait with cloud base & "1" balloon */}
+        <HeroPortrait />
 
         {/* 4. Child Name + Gold-foil underline wave + Increased spacing before "turns ONE!" */}
         <div className="flex flex-col items-center gap-2">
@@ -265,7 +147,7 @@ export function Hero() {
                   ? { duration: 0 }
                   : { duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.78 }
               }
-              className="relative inline-flex items-center justify-center rounded-full bg-[#FFFDF8] ring-2 ring-butter px-7 py-2.5 shadow-[0_10px_24px_rgba(51,70,107,0.12)]"
+              className="relative inline-flex items-center justify-center rounded-full bg-[#FFFDF8] px-7 py-2.5 ring-1 ring-[#C9A24B]/70 outline outline-[3px] outline-offset-[5px] outline-[#FFE9A8] shadow-[0_10px_24px_rgba(51,70,107,0.12)]"
             >
               <motion.img
                 src={foilStar}
@@ -370,7 +252,7 @@ export function Hero() {
                 ? { duration: 0 }
                 : { duration: 0.7, ease: EASE_OUT_EXPO, delay: 1.0 }
             }
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF8]/95 px-4 py-1.5 text-[15px] font-semibold text-navy ring-2 ring-butter shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF8]/95 px-4 py-1.5 text-[17px] font-semibold tracking-wide text-navy ring-1 ring-[#C9A24B]/70 outline outline-2 outline-offset-4 outline-[#FFE9A8] shadow-sm"
           >
             <span>{t(INVITE.dateDisplay)}</span>
             <span aria-hidden="true">·</span>
@@ -414,7 +296,7 @@ export function Hero() {
       </motion.div>
 
       {/* Scroll cue */}
-      <div className="relative z-10 flex flex-col items-center gap-1 pb-0 text-[16px] font-semibold text-navy/80">
+      <div className="relative z-10 flex flex-col items-center gap-1 pb-0 text-[12px] font-semibold uppercase tracking-[0.3em] text-navy/70">
         <span>{t(INVITE.scrollHint)}</span>
         <motion.div
           animate={prefersReducedMotion ? { y: 0 } : { y: [0, 6] }}

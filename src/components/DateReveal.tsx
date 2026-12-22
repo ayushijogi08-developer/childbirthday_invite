@@ -150,11 +150,11 @@ export default function DateReveal() {
 
     if (prefersReducedMotion) return;
 
-    const burstDelays = [0, 450, 950, 1450];
+    const burstDelays = [350, 800, 1250];
     burstDelays.forEach((delay, idx) => {
       const id = window.setTimeout(() => {
         void confetti({
-          particleCount: 45,
+          particleCount: 36,
           spread: 80,
           ticks: 120,
           origin: {
@@ -243,7 +243,12 @@ export default function DateReveal() {
               {t(INVITE.dateRevealTitle)}
             </h2>
           </div>
-          <p className="font-script text-[24px] font-semibold text-honey">
+          <p
+            aria-hidden={allPopped}
+            className={`font-script text-[24px] font-semibold text-honey transition-opacity duration-500 ${
+              allPopped ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
             {t(INVITE.dateRevealHint)}
           </p>
         </div>
@@ -312,7 +317,7 @@ export default function DateReveal() {
                                 repeatType: 'reverse',
                               }
                       }
-                      className="h-auto w-[88px] max-w-full select-none drop-shadow-sm"
+                      className="h-auto w-[88px] max-w-full select-none"
                     />
                   </button>
                 )}
@@ -322,8 +327,12 @@ export default function DateReveal() {
         </div>
 
         {/* Date line, Countdown, and Save the date button directly below when all 3 are popped */}
-        {allPopped && (
-          <div className="space-y-4 pt-2">
+        <div
+          aria-hidden={!allPopped}
+          className={`space-y-4 pt-2 transition-[opacity,visibility] duration-500 ${
+            allPopped ? 'visible opacity-100' : 'invisible opacity-0'
+          }`}
+        >
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -380,8 +389,7 @@ export default function DateReveal() {
               <CalendarPlus className="h-5 w-5" aria-hidden="true" />
               <span>{t(INVITE.saveTheDateButton)}</span>
             </CandyButton>
-          </div>
-        )}
+        </div>
       </CloudCard>
     </Section>
   );

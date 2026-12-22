@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { Pointer } from 'lucide-react';
 import { INVITE } from '../data/invite';
 import { useLang } from '../context/LangContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import bgCover from '../assets/bg-sky-clouds-hills.jpg';
+import cloudsFront from '../assets/cover-clouds-front.png';
 import balloonCover from '../assets/hot-air-balloon-badge.png';
+import balloonMint from '../assets/balloon-mint.png';
+import balloonBlue from '../assets/balloon-blue.png';
 import cloud1 from '../assets/cloud-1.png';
 import cloud2 from '../assets/cloud-2.png';
 import starYellow from '../assets/star-yellow.png';
@@ -191,6 +195,14 @@ export function Cover({
           height={932}
           className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
         />
+        <img
+          src={cloudsFront}
+          alt=""
+          aria-hidden="true"
+          width={430}
+          height={160}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full select-none"
+        />
 
         {/* Drifting clouds */}
         <motion.img
@@ -265,6 +277,37 @@ export function Cover({
           />
         ))}
 
+        <div className="pointer-events-none absolute inset-x-0 top-[6%] z-10 flex flex-col items-center gap-2 text-center">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-6 bg-[#C9A24B]/70" />
+            <span className="text-[12px] font-bold uppercase tracking-[0.28em] text-honey">
+              {t(INVITE.coverEyebrow)}
+            </span>
+            <span aria-hidden="true" className="h-px w-6 bg-[#C9A24B]/70" />
+          </div>
+          <p className="px-6 font-display text-[length:clamp(26px,3.8svh,34px)] font-bold leading-tight text-navy [text-wrap:balance]">
+            {t(INVITE.coverTitle)}
+          </p>
+        </div>
+
+        {[
+          { src: balloonMint, className: 'left-[7%] top-[30%] w-9', dur: 7 },
+          { src: balloonBlue, className: 'right-[9%] top-[48%] w-11', dur: 9 },
+          { src: balloonMint, className: 'left-[16%] top-[72%] w-7', dur: 8 },
+        ].map((b, i) => (
+          <motion.img
+            key={i}
+            src={b.src}
+            alt=""
+            aria-hidden="true"
+            width={44}
+            height={60}
+            className={`pointer-events-none absolute select-none opacity-60 ${b.className}`}
+            animate={prefersReducedMotion ? { y: 0 } : { y: [0, -14] }}
+            transition={{ duration: b.dur, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }}
+          />
+        ))}
+
         {/* Whole balloon + pill label as tap target */}
         <button
           type="button"
@@ -278,18 +321,22 @@ export function Cover({
             transition={balloonTransition}
             className="relative flex items-center justify-center"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-12 rounded-full bg-[radial-gradient(circle,rgba(255,233,168,0.6),transparent_65%)]"
+            />
             <img
               src={balloonCover}
               alt=""
               aria-hidden="true"
               width={240}
               height={320}
-              className="h-auto w-[240px] max-w-[70vw] select-none"
+              className="h-[min(320px,34svh)] w-auto max-w-[70vw] select-none"
             />
             <FoilSweep className="!absolute pointer-events-none top-[36%] left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full foil-bg p-[2px]">
               <span
                 aria-hidden="true"
-                className="flex h-[110px] w-[110px] items-center justify-center rounded-full bg-[#FFFDF2] font-display text-[92px] font-bold leading-none text-navy select-none"
+                className="flex h-[min(110px,11.7svh)] w-[min(110px,11.7svh)] items-center justify-center rounded-full bg-[#FFFDF2] font-display text-[length:min(92px,9.8svh)] font-bold leading-none text-navy select-none"
               >
                 {t(INVITE.initial)}
               </span>
@@ -306,8 +353,15 @@ export function Cover({
           <motion.span
             animate={{ opacity: phase === 'idle' ? 1 : 0 }}
             transition={{ duration: 0.2 }}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-cloud/95 px-6 py-2.5 font-display text-[18px] font-semibold text-navy shadow-md ring-1 ring-navy/10"
+            className="relative inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#FFFDF8] px-7 py-2.5 font-display text-[18px] font-semibold text-navy shadow-[0_10px_24px_rgba(51,70,107,0.16)] ring-1 ring-[#C9A24B]/70 outline outline-[3px] outline-offset-[4px] outline-[#FFE9A8]"
           >
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-[#C9A24B]/60"
+              animate={prefersReducedMotion ? { opacity: 0 } : { scale: [1, 1.3], opacity: [0.7, 0] }}
+              transition={{ duration: 2, ease: 'easeOut', repeat: Infinity }}
+            />
+            <Pointer aria-hidden="true" size={18} />
             {t(INVITE.tapToLiftOff)}
           </motion.span>
         </button>
