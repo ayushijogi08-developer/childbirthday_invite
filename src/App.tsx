@@ -36,7 +36,10 @@ function AppContent() {
           onStartAudio={() => {
             void playWithFade(0.5, 1500);
           }}
-          onFadeStart={() => setHeroVisible(true)}
+          onFadeStart={() => {
+            window.scrollTo(0, 0);
+            setHeroVisible(true);
+          }}
           onComplete={() => setShowCover(false)}
         />
       )}
